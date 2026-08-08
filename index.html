@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InstaSpot Wifi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* ===== MAIN CARD ===== */
+        .portal-card {
+            max-width: 480px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.04);
+            padding: 40px 32px 32px;
+            border: 2px solid #87CEEB;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* Decorative top bar - Sky Blue */
+        .portal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #87CEEB, #4FC3F7, #29B6F6, #0288D1);
+            background-size: 300% 100%;
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .logo-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 72px;
+            height: 72px;
+            background: #4FC3F7;
+            border-radius: 20px;
+            color: #fff;
+            font-size: 32px;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 24px rgba(79, 195, 247, 0.3);
+        }
+
+        .cafe-name {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #1a1a1a;
+        }
+
+        .cafe-name .skyblue {
+            color: #4FC3F7;
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: #666;
+            margin-top: 4px;
+            letter-spacing: 2px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .tagline i {
+            color: #4FC3F7;
+            margin: 0 4px;
+        }
+
+        /* ===== NETWORK STATUS ===== */
+        .network-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #f8f6f4;
+            border-radius: 50px;
+            padding: 8px 20px;
+            margin-bottom: 24px;
+            border: 1px solid #eee;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #00A86B;
+            border-radius: 50%;
+            animation: pulse-dot 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.7); }
+        }
+
+        .status-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .status-text .emerald {
+            color: #00A86B;
+        }
+
+        /* ===== FORM ===== */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group label i {
+            color: #4FC3F7;
+            margin-right: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e8e4e0;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+            outline: none;
+            background: #faf8f6;
+        }
+
+        .form-group input:focus {
+            border-color: #4FC3F7;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(79, 195, 247, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #aaa;
+            font-weight: 400;
+        }
+
+        /* ===== PACKAGE SELECTOR ===== */
+        .package-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .package-label i {
+            color: #4FC3F7;
+            margin-right: 6px;
+        }
+
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .package-option {
+            background: #faf8f6;
+            border: 2px solid #e8e4e0;
+            border-radius: 12px;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .package-option:hover {
+            border-color: #4FC3F7;
+            background: #f5faff;
+        }
+
+        .package-option.selected {
+            border-color: #4FC3F7;
+            background: #f0f9ff;
+            box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.12);
+        }
+
+        .package-option .pkg-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .package-option .pkg-price {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0288D1;
+            margin-top: 2px;
+        }
+
+        .package-option .pkg-price small {
+            font-size: 11px;
+            font-weight: 500;
+            color: #888;
+            display: block;
+        }
+
+        .package-option .check-mark {
+            display: none;
+        }
+
+        .package-option.selected .check-mark {
+            display: inline-block;
+            color: #4FC3F7;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        /* ===== BUTTONS - Sky Blue ===== */
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: #4FC3F7;
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 4px;
+            box-shadow: 0 4px 20px rgba(79, 195, 247, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 35px rgba(79, 195, 247, 0.4);
+            background: #29B6F6;
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            color: #0288D1;
+            border: 2px solid #0288D1;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #0288D1;
+            color: #fff;
+        }
+
+        /* ===== VIEW MENU BUTTON - Sky Blue ===== */
+        .btn-menu {
+            width: 100%;
+            padding: 14px;
+            background: #0288D1;
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            box-shadow: 0 4px 20px rgba(2, 136, 209, 0.25);
+            text-decoration: none;
+        }
+
+        .btn-menu:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 35px rgba(2, 136, 209, 0.35);
+            background: #0277BD;
+        }
+
+        .btn-menu:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* ===== CHAT BUTTON - Sky Blue ===== */
+        .btn-chat {
+            width: 100%;
+            padding: 14px;
+            background: #0288D1;
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            box-shadow: 0 4px 20px rgba(2, 136, 209, 0.25);
+        }
+
+        .btn-chat:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 35px rgba(2, 136, 209, 0.35);
+            background: #0277BD;
+        }
+
+        .btn-chat:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* ===== ACTION ROW ===== */
+        .action-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .action-row .btn-menu,
+        .action-row .btn-chat {
+            margin-top: 0;
+            padding: 14px 10px;
+            font-size: 14px;
+        }
+
+        /* ===== DIVIDER ===== */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 16px 0 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e8e4e0;
+        }
+
+        .divider span {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #999;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #4FC3F7;
+        }
+
+        .footer-links a i {
+            margin-right: 4px;
+        }
+
+        .secure-badge {
+            text-align: center;
+            font-size: 12px;
+            color: #bbb;
+            margin-top: 12px;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .secure-badge i {
+            color: #00A86B;
+            margin-right: 4px;
+        }
+
+        /* ===== CHAT WIDGET ===== */
+        .chat-widget {
+            margin-top: 16px;
+            border-top: 1px solid #eee;
+            padding-top: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .chat-widget.hidden {
+            display: none;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .chat-header h4 {
+            font-size: 14px;
+            color: #1a1a1a;
+        }
+
+        .chat-header .chat-status {
+            font-size: 11px;
+            color: #00A86B;
+            font-weight: 600;
+        }
+
+        .chat-messages {
+            max-height: 200px;
+            overflow-y: auto;
+            background: #f8f6f4;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            min-height: 60px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 10px;
+        }
+
+        .chat-messages .message {
+            padding: 8px 12px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            font-size: 13px;
+            max-width: 85%;
+            word-wrap: break-word;
+            animation: messageIn 0.3s ease;
+        }
+
+        @keyframes messageIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .chat-messages .message.system {
+            background: #e8e4e0;
+            color: #555;
+            margin: 0 auto 8px;
+            text-align: center;
+            max-width: 90%;
+            font-size: 12px;
+            color: #888;
+        }
+
+        .chat-messages .message.user {
+            background: #0288D1;
+            color: #fff;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-messages .message.support {
+            background: #e3f2fd;
+            color: #333;
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-messages .message .timestamp {
+            font-size: 9px;
+            opacity: 0.6;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .chat-messages .message.user .timestamp {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .chat-messages .message.support .timestamp {
+            color: #888;
+        }
+
+        .chat-input-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input-row input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 2px solid #e8e4e0;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: #faf8f6;
+            min-width: 0;
+        }
+
+        .chat-input-row input:focus {
+            border-color: #4FC3F7;
+            background: #fff;
+        }
+
+        .chat-input-row input:disabled {
+            opacity: 0.6;
+        }
+
+        .chat-input-row button {
+            padding: 10px 18px;
+            background: #0288D1;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .chat-input-row button:hover {
+            background: #0277BD;
+        }
+
+        .chat-input-row button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a1a1a;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-weight: 600;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            animation: toastIn 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            max-width: 90%;
+            color: #fff;
+        }
+
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-16px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0) scale(1);
+            }
+        }
+
+        .toast-out {
+            animation: toastOut 0.35s ease forwards;
+        }
+
+        @keyframes toastOut {
+            to {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-16px) scale(0.95);
+            }
+        }
+
+        .toast i {
+            font-size: 18px;
+        }
+
+        /* ===== WHATSAPP BUTTON STYLE - Sky Blue ===== */
+        .whatsapp-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: #0288D1;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-link:hover {
+            background: #0277BD;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(2, 136, 209, 0.3);
+        }
+
+        /* ===== STATUS OVERLAY ===== */
+        .status-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .status-overlay.active {
+            display: flex;
+        }
+
+        .status-box {
+            background: #fff;
+            border-radius: 28px;
+            padding: 48px 36px 40px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
+            animation: modalIn 0.5s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .status-icon {
+            font-size: 72px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .status-icon.spinning {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .status-box h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .status-box p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .status-box .sub-text {
+            font-size: 14px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e8e4e0;
+            border-radius: 10px;
+            margin: 20px 0 8px;
+            overflow: hidden;
+        }
+
+        .progress-bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4FC3F7, #0288D1);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: #999;
+            font-weight: 600;
+        }
+
+        .status-detail {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #f8f6f4;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .status-detail i {
+            color: #4FC3F7;
+        }
+
+        .btn-close-status {
+            width: 100%;
+            padding: 16px;
+            background: #4FC3F7;
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            box-shadow: 0 4px 20px rgba(79, 195, 247, 0.3);
+        }
+
+        .btn-close-status:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 35px rgba(79, 195, 247, 0.4);
+            background: #29B6F6;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .portal-card {
+                padding: 28px 20px 24px;
+            }
+
+            .package-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cafe-name {
+                font-size: 22px;
+            }
+
+            .logo-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 26px;
+            }
+
+            .action-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .action-row .btn-menu,
+            .action-row .btn-chat {
+                font-size: 12px;
+                padding: 12px 8px;
+            }
+
+            .chat-messages {
+                max-height: 150px;
+            }
+
+            .status-box {
+                padding: 32px 20px 28px;
+            }
+
+            .status-box h2 {
+                font-size: 22px;
+            }
+
+            .status-icon {
+                font-size: 56px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .portal-card {
+                padding: 20px 14px 18px;
+            }
+
+            .package-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 5px;
+            }
+
+            .package-option {
+                padding: 8px 4px;
+            }
+
+            .package-option .pkg-price {
+                font-size: 15px;
+            }
+
+            .btn-primary {
+                font-size: 15px;
+                padding: 13px;
+            }
+
+            .btn-secondary {
+                font-size: 14px;
+                padding: 12px;
+            }
+
+            .action-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+            }
+
+            .action-row .btn-menu,
+            .action-row .btn-chat {
+                font-size: 11px;
+                padding: 10px 6px;
+            }
+
+            .footer-links {
+                gap: 14px;
+                flex-wrap: wrap;
+            }
+
+            .footer-links a {
+                font-size: 11px;
+            }
+
+            .chat-input-row {
+                flex-direction: column;
+            }
+
+            .chat-input-row button {
+                width: 100%;
+            }
+
+            .chat-messages {
+                max-height: 120px;
+            }
+
+            .status-box {
+                padding: 24px 16px 20px;
+            }
+
+            .status-box h2 {
+                font-size: 18px;
+            }
+
+            .status-icon {
+                font-size: 44px;
+            }
+
+            .btn-close-status {
+                font-size: 15px;
+                padding: 13px;
+            }
+        }
+
+        @media (max-height: 700px) {
+            .portal-card {
+                padding: 24px 20px 20px;
+            }
+
+            .header {
+                margin-bottom: 16px;
+            }
+
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
+                margin-bottom: 8px;
+            }
+
+            .cafe-name {
+                font-size: 22px;
+            }
+
+            .package-grid {
+                margin-bottom: 10px;
+            }
+
+            .package-option {
+                padding: 8px 6px;
+            }
+
+            .package-option .pkg-price {
+                font-size: 15px;
+            }
+
+            .form-group {
+                margin-bottom: 10px;
+            }
+
+            .form-group input {
+                padding: 10px 14px;
+                font-size: 14px;
+            }
+
+            .btn-primary {
+                padding: 12px;
+                font-size: 15px;
+            }
+
+            .chat-messages {
+                max-height: 120px;
+            }
+
+            .status-box {
+                padding: 28px 24px 24px;
+            }
+
+            .status-box h2 {
+                font-size: 22px;
+            }
+
+            .status-icon {
+                font-size: 48px;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-card" id="app">
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <div class="logo-icon"><i class="fas fa-wifi"></i></div>
+            <div class="cafe-name">
+                <span class="skyblue">InstaSpot</span>
+                <span class="skyblue">Wifi</span>
+            </div>
+            <div class="tagline">
+                <i class="fas fa-circle"></i> Premium WiFi <i class="fas fa-circle"></i>
+            </div>
+        </div>
+
+        <!-- ===== NETWORK STATUS ===== -->
+        <div class="network-status">
+            <span class="status-dot"></span>
+            <span class="status-text"><span class="emerald">InstaSpot</span> · Ready to connect</span>
+        </div>
+
+        <!-- ===== PACKAGE SELECTOR ===== -->
+        <span class="package-label"><i class="fas fa-box"></i> Choose Package</span>
+        <div class="package-grid">
+            <div class="package-option" v-for="pkg in packages" :key="pkg.id"
+                 :class="{ selected: selectedPackage && selectedPackage.id === pkg.id }"
+                 @click="selectedPackage = pkg">
+                <div class="pkg-name">{{ pkg.name }}</div>
+                <div class="pkg-price">
+                    UGX {{ pkg.price }}
+                    <small>{{ pkg.duration }}</small>
+                </div>
+                <div class="check-mark"><i class="fas fa-check-circle"></i></div>
+            </div>
+        </div>
+
+        <!-- ===== PHONE INPUT ===== -->
+        <div class="form-group">
+            <label for="phone"><i class="fas fa-phone"></i> Mobile Number</label>
+            <input
+                type="tel"
+                id="phone"
+                v-model="phoneNumber"
+                placeholder="07XXXXXXXX"
+                maxlength="13"
+                @input="detectNetwork"
+            />
+        </div>
+
+        <!-- ===== PAY BUTTON - SINGLE BUTTON (MTN/Airtel hidden in background) ===== -->
+        <button class="btn-primary" @click="connect" ref="connectBtn">
+            <i class="fas fa-bolt"></i>
+            <span>Connect Now</span>
+        </button>
+
+        <!-- ===== DIVIDER ===== -->
+        <div class="divider">
+            <span>or</span>
+        </div>
+
+        <!-- ===== VOUCHER ===== -->
+        <div class="form-group" style="margin-bottom:8px;">
+            <label for="voucher"><i class="fas fa-ticket-alt"></i> Voucher / Scratch Card</label>
+            <input type="text" id="voucher" v-model="voucherCode" placeholder="ABCD-1234-EFGH" />
+        </div>
+        <button class="btn-secondary" @click="redeemVoucher">
+            <i class="fas fa-check"></i> Redeem Voucher
+        </button>
+
+        <!-- ===== ACTION ROW: View Menu + Chat ===== -->
+        <div class="action-row">
+            <a href="https://elephante.daraza.net/menu.html" target="_blank" class="btn-menu">
+                <i class="fas fa-utensils"></i> View Menu
+            </a>
+            <button class="btn-chat" @click="toggleChat">
+                <i class="fas fa-comment-dots"></i> Chat
+            </button>
+        </div>
+
+        <!-- ===== INLINE CHAT WIDGET ===== -->
+        <div class="chat-widget" :class="{ hidden: !chatOpen }">
+            <div class="chat-header">
+                <h4><i class="fas fa-headset" style="color:#4FC3F7;"></i> Live Support</h4>
+                <span class="chat-status"><i class="fas fa-circle"></i> Online</span>
+            </div>
+
+            <div class="chat-messages" ref="chatMessages">
+                <div class="message system">👋 Welcome! How can we help you today?</div>
+                <div v-for="msg in chatMessages" :key="msg.id" class="message" :class="msg.sender">
+                    {{ msg.text }}
+                    <span class="timestamp">{{ msg.time }}</span>
+                </div>
+            </div>
+
+            <div class="chat-input-row">
+                <input
+                    type="text"
+                    v-model="chatInput"
+                    placeholder="Type your message..."
+                    @keyup.enter="sendChatMessage"
+                    :disabled="chatSending"
+                />
+                <button @click="sendChatMessage" :disabled="!chatInput.trim() || chatSending">
+                    <i class="fas fa-paper-plane"></i> Send
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <div class="footer-links">
+            <a href="#" @click.prevent="showHelp = !showHelp"><i class="fas fa-question-circle"></i> Help</a>
+            <a href="https://wa.me/256772123456?text=Hello%2C%20I%20would%20like%20to%20inquire%20about..." target="_blank" style="color:#0288D1;">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="#" @click.prevent="toggleChat"><i class="fas fa-comment-dots"></i> Chat</a>
+        </div>
+
+        <div class="secure-badge">
+            <i class="fas fa-lock"></i> Secure · Powered by Elefante Café
+        </div>
+
+        <!-- ===== HELP PANEL ===== -->
+        <div v-if="showHelp" style="margin-top:16px; padding:16px; background:#f8f6f4; border-radius:14px; border-left:4px solid #4FC3F7;">
+            <h4 style="font-size:14px; color:#1a1a1a; margin-bottom:8px;"><i class="fas fa-tools"></i> Troubleshooting</h4>
+            <ul style="list-style:none; font-size:13px; color:#555; line-height:1.8;">
+                <li>✅ <strong>Paid but not connected?</strong> Refresh this page to auto-login.</li>
+                <li>✅ Ensure you're on the <strong>InstaSpot</strong> WiFi network.</li>
+                <li>✅ Payment may take a few minutes. Check your Mobile Money balance.</li>
+                <li style="margin-top:6px;">
+                    <a href="tel:+256772123456" style="color:#4FC3F7; font-weight:600; text-decoration:none;">
+                        <i class="fas fa-phone"></i> Call Support: 0772 123 456
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ===== STATUS OVERLAY (Please wait → Connecting → Connected → Thank you) ===== -->
+        <div class="status-overlay" :class="{ active: statusActive }">
+            <div class="status-box">
+                <!-- Icon -->
+                <span class="status-icon" :class="statusIconClass">
+                    <i :class="statusIcon"></i>
+                </span>
+
+                <!-- Title -->
+                <h2>{{ statusTitle }}</h2>
+
+                <!-- Description -->
+                <p>{{ statusMessage }}</p>
+                <p class="sub-text" v-if="statusSubText">{{ statusSubText }}</p>
+
+                <!-- Progress Bar (only for loading states) -->
+                <div class="progress-bar" v-if="statusPhase === 'waiting' || statusPhase === 'connecting'">
+                    <div class="fill" :style="{ width: progressPercent + '%' }"></div>
+                </div>
+
+                <!-- Progress Text -->
+                <div class="progress-text" v-if="statusPhase === 'waiting' || statusPhase === 'connecting'">
+                    {{ Math.round(progressPercent) }}%
+                </div>
+
+                <!-- Status Detail -->
+                <div class="status-detail" v-if="statusDetail">
+                    <i class="fas fa-circle" :style="{ color: statusDetailColor }"></i>
+                    {{ statusDetail }}
+                </div>
+
+                <!-- Thank You Extra Message -->
+                <div v-if="statusPhase === 'thankyou'" style="margin-top:12px; font-size:14px; color:#00A86B; font-weight:600;">
+                    <i class="fas fa-smile"></i> We hope you enjoy your stay!
+                </div>
+
+                <!-- Close Button (only on final states) -->
+                <button v-if="statusPhase === 'connected' || statusPhase === 'thankyou'"
+                        class="btn-close-status" @click="closeStatusOverlay">
+                    <i class="fas fa-globe"></i> Start Browsing
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <style>
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+
+    <!-- ===== VUE.JS ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.min.js"></script>
+
+    <script>
+        new Vue({
+            el: '#app',
+
+            data: {
+                packages: [
+                    { id: 1, name: 'Quick', price: 500, duration: '3 hrs' },
+                    { id: 2, name: 'Daily', price: 1000, duration: '12 hrs' },
+                    { id: 3, name: 'Day Pass', price: 2000, duration: '1 day' },
+                    { id: 4, name: 'Weekly', price: 10000, duration: '7 days' },
+                    { id: 5, name: 'Monthly', price: 39000, duration: '1 month' }
+                ],
+                selectedPackage: null,
+                phoneNumber: '',
+                paymentMethod: 'mtn',
+                detectedNetwork: null,
+                voucherCode: '',
+                showHelp: false,
+                toastTimer: null,
+
+                // Status Overlay
+                statusActive: false,
+                statusPhase: 'waiting', // waiting | connecting | connected | thankyou
+                statusTitle: 'Please wait...',
+                statusMessage: 'Preparing your connection.',
+                statusSubText: '',
+                statusIcon: 'fas fa-spinner',
+                statusIconClass: 'spinning',
+                progressPercent: 0,
+                statusDetail: '',
+                statusDetailColor: '#4FC3F7',
+
+                // Chat
+                chatOpen: false,
+                chatInput: '',
+                chatSending: false,
+                chatMessages: [],
+                messageId: 0,
+
+                supportReplies: [
+                    "Thanks for reaching out! How can I assist you today?",
+                    "I'm here to help! What seems to be the issue?",
+                    "Got it! Let me look into that for you.",
+                    "Great question! Let me explain...",
+                    "I understand. Let me get that sorted for you.",
+                    "Perfect! I'll help you with that right away.",
+                    "That's a good question. Let me check that for you.",
+                    "I see what you mean. Here's what we can do...",
+                    "Thanks for your patience. I'm looking into it."
+                ]
+            },
+
+            mounted() {
+                this.selectedPackage = this.packages[0];
+            },
+
+            methods: {
+                detectNetwork() {
+                    const num = this.phoneNumber.replace(/\s/g, '');
+                    const mtnPrefixes = ['078', '079', '076', '077'];
+                    const airtelPrefixes = ['075', '074', '070'];
+                    const prefix = num.substring(0, 3);
+
+                    if (num.length >= 3) {
+                        if (mtnPrefixes.includes(prefix)) {
+                            this.detectedNetwork = 'mtn';
+                            this.paymentMethod = 'mtn';
+                        } else if (airtelPrefixes.includes(prefix)) {
+                            this.detectedNetwork = 'airtel';
+                            this.paymentMethod = 'airtel';
+                        } else {
+                            this.detectedNetwork = null;
+                        }
+                    } else {
+                        this.detectedNetwork = null;
+                    }
+                },
+
+                showStatusOverlay(phase, title, message, subText = '', icon = 'fas fa-spinner', iconClass = 'spinning', detail = '', detailColor = '#4FC3F7') {
+                    this.statusActive = true;
+                    this.statusPhase = phase;
+                    this.statusTitle = title;
+                    this.statusMessage = message;
+                    this.statusSubText = subText;
+                    this.statusIcon = icon;
+                    this.statusIconClass = iconClass;
+                    this.statusDetail = detail;
+                    this.statusDetailColor = detailColor;
+                },
+
+                updateProgress(percent) {
+                    this.progressPercent = Math.min(percent, 100);
+                },
+
+                closeStatusOverlay() {
+                    this.statusActive = false;
+                    this.progressPercent = 0;
+                },
+
+                sleep(ms) {
+                    return new Promise(resolve => setTimeout(resolve, ms));
+                },
+
+                async connect() {
+                    const btn = this.$refs.connectBtn;
+                    const num = this.phoneNumber.replace(/\s/g, '');
+
+                    // ===== VALIDATION =====
+                    if (!this.selectedPackage) {
+                        this.showToast('Please select a package.', 'warning');
+                        return;
+                    }
+                    if (!num || num.length < 10) {
+                        this.showToast('Enter a valid 10-digit Mobile Money number.', 'warning');
+                        return;
+                    }
+                    if (!this.detectedNetwork) {
+                        this.showToast('Invalid number format. Use 07XXXXXXXX.', 'warning');
+                        return;
+                    }
+
+                    // Disable button
+                    btn.disabled = true;
+
+                    // ===== PHASE 1: "Please wait..." =====
+                    this.showStatusOverlay(
+                        'waiting',
+                        'Please wait...',
+                        'Initializing your payment request.',
+                        'Do not close this window.',
+                        'fas fa-spinner',
+                        'spinning',
+                        `📱 Preparing ${this.detectedNetwork === 'airtel' ? 'Airtel' : 'MTN'} payment`,
+                        '#4FC3F7'
+                    );
+
+                    // Progress: 0% → 30%
+                    for (let i = 0; i <= 30; i += 2) {
+                        await this.sleep(40);
+                        this.updateProgress(i);
+                    }
+
+                    // ===== PHASE 2: "Connecting..." =====
+                    this.showStatusOverlay(
+                        'connecting',
+                        'Connecting...',
+                        'Sending payment request to your phone.',
+                        'Please check your phone for the payment prompt.',
+                        'fas fa-spinner',
+                        'spinning',
+                        `📱 ${this.detectedNetwork === 'airtel' ? 'Airtel Money' : 'MTN Momo'} USSD prompt sent`,
+                        '#FFD700'
+                    );
+
+                    // Progress: 30% → 70%
+                    for (let i = 30; i <= 70; i += 1.5) {
+                        await this.sleep(35);
+                        this.updateProgress(i);
+                    }
+
+                    // ===== SIMULATE PAYMENT PROCESSING =====
+                    await this.sleep(1500);
+
+                    // ===== PAYMENT RESULT =====
+                    const random = Math.random();
+
+                    if (random < 0.7) {
+                        // ===== PHASE 3: "Connected!" =====
+                        this.showStatusOverlay(
+                            'connected',
+                            'Connected! 🎉',
+                            'You are now connected to InstaSpot Premium WiFi.',
+                            '',
+                            'fas fa-check-circle',
+                            '',
+                            `✅ ${this.selectedPackage.name} package · ${this.selectedPackage.duration}`,
+                            '#00A86B'
+                        );
+
+                        this.updateProgress(100);
+                        this.showToast('✅ Connected successfully!', 'success');
+
+                        // After 3 seconds, show "Thank you"
+                        setTimeout(() => {
+                            this.showStatusOverlay(
+                                'thankyou',
+                                'Thank you! 🙏',
+                                'We appreciate your visit to InstaSpot.',
+                                'Enjoy our premium WiFi experience.',
+                                'fas fa-heart',
+                                '',
+                                '⭐ Happy browsing!',
+                                '#FF6B6B'
+                            );
+                        }, 2500);
+
+                    } else if (random < 0.85) {
+                        // ===== FAILURE: Insufficient Balance =====
+                        this.statusActive = false;
+                        this.showToast('❌ Insufficient balance. Please check your Mobile Money.', 'error');
+                        this.updateProgress(0);
+
+                    } else {
+                        // ===== FAILURE: Declined =====
+                        this.statusActive = false;
+                        this.showToast('❌ Payment declined. Please try again.', 'error');
+                        this.updateProgress(0);
+                    }
+
+                    // Re-enable button
+                    btn.disabled = false;
+                },
+
+                redeemVoucher() {
+                    if (!this.voucherCode || this.voucherCode.length < 4) {
+                        this.showToast('Enter a valid voucher code.', 'warning');
+                        return;
+                    }
+
+                    // Show success with "Thank you" at the end
+                    this.showStatusOverlay(
+                        'connected',
+                        'Connected! 🎉',
+                        'Voucher redeemed successfully!',
+                        '',
+                        'fas fa-check-circle',
+                        '',
+                        `✅ Voucher: ${this.voucherCode}`,
+                        '#00A86B'
+                    );
+
+                    this.updateProgress(100);
+                    const code = this.voucherCode;
+                    this.voucherCode = '';
+
+                    // After 2 seconds, show "Thank you"
+                    setTimeout(() => {
+                        this.showStatusOverlay(
+                            'thankyou',
+                            'Thank you! 🙏',
+                            'We appreciate your visit to InstaSpot.',
+                            'Enjoy our premium WiFi experience.',
+                            'fas fa-heart',
+                            '',
+                            '⭐ Happy browsing!',
+                            '#FF6B6B'
+                        );
+                    }, 2000);
+                },
+
+                toggleChat() {
+                    this.chatOpen = !this.chatOpen;
+                    if (this.chatOpen) {
+                        this.$nextTick(() => {
+                            this.scrollToBottom();
+                        });
+                    }
+                },
+
+                getTime() {
+                    const now = new Date();
+                    return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                },
+
+                sendChatMessage() {
+                    const msg = this.chatInput.trim();
+                    if (!msg) return;
+
+                    this.chatSending = true;
+                    this.chatMessages.push({
+                        id: ++this.messageId,
+                        sender: 'user',
+                        text: msg,
+                        time: this.getTime()
+                    });
+
+                    this.chatInput = '';
+
+                    this.$nextTick(() => {
+                        this.scrollToBottom();
+                    });
+
+                    const delay = 800 + Math.random() * 1200;
+                    setTimeout(() => {
+                        const reply = this.supportReplies[Math.floor(Math.random() * this.supportReplies.length)];
+                        this.chatMessages.push({
+                            id: ++this.messageId,
+                            sender: 'support',
+                            text: reply,
+                            time: this.getTime()
+                        });
+                        this.chatSending = false;
+                        this.$nextTick(() => {
+                            this.scrollToBottom();
+                        });
+                    }, delay);
+                },
+
+                scrollToBottom() {
+                    const container = this.$refs.chatMessages;
+                    if (container) {
+                        container.scrollTop = container.scrollHeight;
+                    }
+                },
+
+                showToast(message, type = 'success') {
+                    const existing = document.querySelector('.toast');
+                    if (existing) existing.remove();
+
+                    const toast = document.createElement('div');
+                    toast.className = 'toast';
+
+                    const icons = {
+                        success: 'fa-check-circle',
+                        warning: 'fa-exclamation-circle',
+                        error: 'fa-times-circle',
+                        info: 'fa-info-circle'
+                    };
+
+                    const colors = {
+                        success: '#00A86B',
+                        warning: '#4FC3F7',
+                        error: '#E91E63',
+                        info: '#4FC3F7'
+                    };
+
+                    toast.style.borderLeft = `4px solid ${colors[type]}`;
+                    toast.innerHTML = `<i class="fas ${icons[type] || icons.info}" style="color:${colors[type]};"></i> ${message}`;
+
+                    document.body.appendChild(toast);
+
+                    clearTimeout(this.toastTimer);
+                    this.toastTimer = setTimeout(() => {
+                        toast.classList.add('toast-out');
+                        setTimeout(() => toast.remove(), 400);
+                    }, 4000);
+                }
+            },
+
+            watch: {
+                phoneNumber(newVal) {
+                    this.detectNetwork();
+                },
+
+                detectedNetwork(newVal) {
+                    if (newVal === 'mtn' && this.phoneNumber.length >= 10) {
+                        this.paymentMethod = 'mtn';
+                    } else if (newVal === 'airtel' && this.phoneNumber.length >= 10) {
+                        this.paymentMethod = 'airtel';
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
